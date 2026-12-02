@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1200">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+html,body{margin:0;width:1200px;height:630px;background:#0b1624;color:#e9eef5;font-family:'IBM Plex Sans',system-ui,sans-serif;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding:26px 36px 0}
+.k{font:500 14px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffb000}
+h1{margin:8px 0 0;font:700 64px/.95 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}h1 span{color:#ffb000}
+.sub{margin-top:8px;font:500 15px/1.2 'IBM Plex Mono',monospace;color:#9fb0c6}
+.kpi{text-align:right}.kpi .l{font:500 13px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9fb0c6}
+.kpi .v{font:700 74px/1 'Barlow Condensed',sans-serif;color:#fff}.kpi .d{font:500 18px/1.3 'IBM Plex Mono',monospace}
+.up{color:#ff6b5e}.down{color:#3ddc84}.flat{color:#9fb0c6}
+.leg{display:flex;gap:22px;padding:12px 36px 0;font-size:15px;color:#c8d4e4}.leg i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:8px}
+#ch{position:absolute;left:12px;top:208px;width:1176px;height:372px}
+.ft{position:absolute;left:36px;right:36px;bottom:14px;display:flex;justify-content:space-between;font:500 13px 'IBM Plex Mono',monospace;color:#9fb0c6}
+</style></head>
+<body>
+<div class="top"><div><div class="k">Monitor de passagens</div><h1>Floripa <span>⇄</span> São Paulo</h1><div class="sub" id="janela"></div></div>
+<div class="kpi"><div class="l">Menor total hoje</div><div class="v" id="v">—</div><div class="d" id="d"></div></div></div>
+<div class="leg"><span><i style="background:#1f5eff"></i>Mais barato (CGH, GRU ou VCP)</span><span><i style="background:#f08a00"></i>Congonhas</span><span style="margin-left:auto;color:#ffb000">▮ Black Friday</span></div>
+<div id="ch"></div>
+<div class="ft"><span>bbvcunha.github.io/passagens-floripa-sp</span><span id="upd"></span></div>
+<script src="assets/echarts.min.js"></script><script src="assets/common.js"></script>
+<script>
+(async()=>{PS.forceDark=true;const D=await PS.load(),a=D.a,m=D.m;
+ const $=i=>document.getElementById(i);
+ $('janela').textContent='ida '+m.ida.map(d=>d.slice(8,10)).join(' · ')+'/12   |   volta '+m.volta.map(d=>d.slice(8,10)).join(' · ')+'/12';
+ $('v').textContent=PS.BRL(a.melhor_total);
+ const dl=a.melhor_total_delta24h;$('d').className='d '+PS.deltaClass(dl);$('d').textContent=dl==null?'':PS.delta(dl,' em 24 h');
+ $('upd').textContent='atualizado '+PS.fdt(a.atualizado);
+ const c=echarts.init($('ch'),null,{renderer:'canvas'});c.setOption(PS.mainOption(D,{snap:true,only:['b','c']}));
+ window.__ready=true;})();
+</script></body></html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passagens Floripa ⇄ São Paulo · Dezembro 2026</title>
+<meta name="description" content="Monitor diário de preços de passagens aéreas Florianópolis ⇄ São Paulo (Congonhas, Guarulhos e Viracopos) para ida em 13–15/12 e volta em 22–26/12. Gráficos com zoom, combinações de datas e leitura econômica.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Passagens Floripa ⇄ São Paulo · Dezembro 2026">
+<meta property="og:description" content="Como o preço varia dia a dia, por data e por combinação ida+volta. Atualizado 4 vezes ao dia.">
+<meta property="og:image" content="https://bbvcunha.github.io/passagens-floripa-sp/og.png">
+<meta property="og:url" content="https://bbvcunha.github.io/passagens-floripa-sp/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1624">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="board">
+  <div class="wrap">
+    <p class="kicker">Monitor de passagens · atualizado em <span id="upd">—</span></p>
+    <h1>Floripa <span class="arrow">⇄</span> São Paulo</h1>
+    <div class="legs-board">
+      <div class="leg"><span class="lab">Ida · FLN → CGH · GRU · VCP</span><div class="chips" id="chips-ida"></div></div>
+      <div class="leg"><span class="lab">Volta · CGH · GRU · VCP → FLN</span><div class="chips" id="chips-volta"></div></div>
+      <div class="count"><strong id="falta">—</strong><span id="falta-txt">&nbsp;</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="erro" class="erro" hidden>Não foi possível carregar os dados agora. Tente de novo em alguns minutos.</p>
+  <section class="kpis" id="kpis" aria-label="Resumo de hoje"></section>
+
+  <section class="card" id="grafico1">
+    <h2>1 · Evolução do menor total, busca a busca</h2>
+    <p class="sub">Menor ida + menor volta a cada busca. Use a roda do mouse, o gesto de pinça ou a barra inferior para dar zoom e ver a variação dentro do dia.</p>
+    <div class="range" id="r1" role="group" aria-label="Período">
+      <button type="button" data-h="0" aria-pressed="true">Tudo</button><button type="button" data-h="168" aria-pressed="false">7 dias</button>
+      <button type="button" data-h="72" aria-pressed="false">3 dias</button><button type="button" data-h="24" aria-pressed="false">24 h</button>
+    </div>
+    <div class="chart tall" id="c1" role="img" aria-label="Evolução do menor total de ida e volta ao longo das buscas"></div>
+  </section>
+
+  <section class="card" id="grafico2">
+    <h2>2 · Variação por data de voo</h2>
+    <p class="sub">Menor preço de cada dia de ida e de cada dia de volta, ao longo das buscas. Os dois gráficos dão zoom em conjunto.</p>
+    <h3>Ida · Florianópolis → São Paulo</h3>
+    <div class="chart" id="c2a" role="img" aria-label="Preço mínimo por data de ida ao longo do tempo"></div>
+    <h3>Volta · São Paulo → Florianópolis</h3>
+    <div class="chart" id="c2b" role="img" aria-label="Preço mínimo por data de volta ao longo do tempo"></div>
+  </section>
+
+  <section class="card" id="grafico3">
+    <h2>3 · Combinações de datas e intervalo de dias</h2>
+    <p class="sub">Total de ida + volta para cada par de datas. O intervalo é o número de dias entre a ida e a volta. ▲▼ mostram a variação nas últimas 24 h. Toque numa combinação para ver o histórico dela.</p>
+    <div class="matriz" id="matriz" role="group" aria-label="Combinações de datas"></div>
+    <div class="cols">
+      <div><h3>As 5 combinações mais baratas</h3><ol class="top5" id="top5"></ol></div>
+      <div><h3 id="c3-t">Evolução da combinação</h3><div class="chart" id="c3" role="img" aria-label="Evolução do total da combinação selecionada"></div></div>
+    </div>
+  </section>
+
+  <section class="card analise" id="analise">
+    <h2>Leitura econômica</h2>
+    <p class="by">Análise gerada por IA, no papel de economista do setor aéreo brasileiro. Atualizada a cada 3 dias (última: <span id="an-data">—</span>; próxima: <span id="an-prox">—</span>). Não é recomendação de compra.</p>
+    <article><h3>Gráfico 1 · Evolução do menor total</h3><p id="t1"></p></article>
+    <article><h3>Gráfico 2 · Variação por data</h3><p id="t2"></p></article>
+    <article><h3>Gráfico 3 · Combinações de datas</h3><p id="t3"></p></article>
+    <article class="geral"><h3>Visão geral</h3><p id="tg"></p></article>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><b>Como funciona.</b> Quatro buscas por dia (05:00, 14:00, 23:00 e 00:01, horário de Brasília) no Google Flights e na Kiwi.com, só voos diretos, 1 adulto, sem bagagem despachada. O preço de cada voo é o menor entre as duas fontes; o total é a ida mais barata somada à volta mais barata, em qualquer aeroporto de São Paulo (Congonhas, Guarulhos ou Viracopos). Só entram buscas completas (todas as rotas nas duas fontes).</p>
+  <p><b>Aviso.</b> Valores indicativos, em reais, com taxas; podem mudar a qualquer momento e variam conforme bagagem e forma de pagamento. Projeto independente, sem vínculo com companhias aéreas ou agências. Os links levam à busca na fonte original. Dados e código do site em <a href="https://github.com/bbvcunha/passagens-floripa-sp">github.com/bbvcunha/passagens-floripa-sp</a>.</p>
+</footer>
+<script src="assets/echarts.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
